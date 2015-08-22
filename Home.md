@@ -1,0 +1,1 @@
+vCom is a software consisting of server and client that enables the user to communicate in a secure way. All messages send and received by vCom are encrypted and can't be decrypted on the server used to transfer the messages. The name stands for "virtual communication".
