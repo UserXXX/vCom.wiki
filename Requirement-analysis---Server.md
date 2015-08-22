@@ -22,6 +22,8 @@ This page gives an overview of the requirements the server shall meet when the p
 * finding online users by name
 * reporting users for toxical behaviour
 * list of blocked users per user, no message transfer to recipient if sending user is blocked
+* friendlist for each user
+* required settings for message forwarding per user (see [client requirements](https://github.com/UserXXX/vCom/wiki/Requirement-analysis---Client) for details)
 * remote server access for owner / administrator
 * no loss of data (messages etc.) on server restart
 * auto update (optional)
