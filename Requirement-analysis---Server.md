@@ -21,6 +21,7 @@ This page gives an overview of the requirements the server shall meet when the p
 * message forwarding to multiple devices that use the same identity (e.g. desktop client and smartphone)
 * finding users by name
 * reporting users for toxical behaviour
+* storing pending reports and sending an reminder(e-mail) to the server admin
 * list of blocked users per user, no message transfer to recipient if sending user is blocked
 * friendlist for each user
 * required settings for message forwarding per user (see [client requirements](https://github.com/UserXXX/vCom/wiki/Requirement-analysis---Client) for details)
