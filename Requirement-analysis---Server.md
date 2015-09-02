@@ -19,7 +19,7 @@ This page gives an overview of the requirements the server shall meet when the p
 * whitelist / blacklist (see above)
 * storing messages for not online users in a database
 * message forwarding to multiple devices that use the same identity (e.g. desktop client and smartphone)
-* finding online users by name
+* finding users by name
 * reporting users for toxical behaviour
 * list of blocked users per user, no message transfer to recipient if sending user is blocked
 * friendlist for each user
