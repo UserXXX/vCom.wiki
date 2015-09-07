@@ -14,6 +14,7 @@ This page gives an overview of the requirements the server shall meet when the p
 * configurable count of users that can be online at the same time
 * configurable maximum amount of bytes of messages stored for a user
 * configurable duration of how long messages are stored for forwarding (e.g. messages older than 6 months get deleted)
+* configurable schedule of maintenence(e.g. message cleanup), auto uptade and server restart
 
 ### Features
 * logging (mainly erros, error protocol)
@@ -26,12 +27,11 @@ This page gives an overview of the requirements the server shall meet when the p
 * list of blocked users per user, no message transfer to recipient if sending user is blocked
 * friendlist for each user
 * required settings for message forwarding per user (see [client requirements](https://github.com/UserXXX/vCom/wiki/Requirement-analysis---Client) for details)
-* remote server access for owner / administrator
 * no loss of data (messages etc.) on server restart
 * auto update (optional)
 * notification on available update / done update (via e-mail)
 * restart after running a configurable amount of time (i.e. restart every 24h)
-* password authentication on login (optional)
+* password authentication on user login (optional)
 * marking once transmitted messages as "read"
 * user management (stores public keys, profile images, names and group chat information)
 
