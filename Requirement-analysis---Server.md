@@ -10,6 +10,7 @@ This page gives an overview of the requirements the server shall meet when the p
 * live editing of configs while server is online (maybe with a restart for some deeper settings)
 * whitelist / blacklist for user identification and / or IP address
 * configurable maximum file size for file transfer
+* configurable count of users in the database
 * configurable count of users that can be online at the same time
 * configurable maximum amount of bytes of messages stored for a user
 * configurable duration of how long messages are stored for forwarding (e.g. messages older than 6 months get deleted)
