@@ -11,6 +11,8 @@
   * maxOnlineUserCount specifies how many users can be online simultaneously
   * messageLifeTime specifies how long messages are stored
   * scheduledUpdate type specifies the type of update to perform when an UpdateAction is scheduled
+* All data wrapped by the classes from the 'database' package is stored in a database, only exception is the onlineUsers list of 'VComModel', this is stored in memory
+* All data wrapped by the classes from the 'settings' package is stored in human readable config files
 
 ### Original file
 The original file containing the model can be found here: https://dl.dropboxusercontent.com/u/79973663/vCom/Models/Model.asta
