@@ -1,5 +1,7 @@
 ### UML diagram
+<a href="https://dl.dropboxusercontent.com/u/79973663/vCom/Wiki%20Images/Server%20Model.png">
 ![Server Data Model](https://dl.dropboxusercontent.com/u/79973663/vCom/Wiki%20Images/Server%20Model.png)
+</a>
 
 ### Notes
 * The attribute currentInboxSize in the User class is a derived attribute that contains the size (in bytes) of not read messages that are stored for the user
