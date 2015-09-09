@@ -27,7 +27,7 @@ This page gives an overview of the requirements the client implementations shall
 * file transfer
 * voice chat
 * video chat
-* connecting to multiple servers at the same time
+* connecting to multiple servers at the same time, giving each server an individual name
 * sharing identities over multiple devices (e.g. desktop PC, smartphone)
 * reporting users for tioxical behaviour
 * storing old messages
