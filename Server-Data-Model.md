@@ -15,4 +15,4 @@
 * All data wrapped by the classes from the 'settings' package is stored in human readable config files
 
 ### Original file
-The original file containing the model can be found here: https://dl.dropboxusercontent.com/u/79973663/vCom/Models/Model.asta
+The original file containing the model can be found here: https://dl.dropboxusercontent.com/u/79973663/vCom/Models/Server%20model.asta
