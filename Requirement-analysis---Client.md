@@ -36,7 +36,7 @@ This page gives an overview of the requirements the client implementations shall
 * update notification / warning for outdated version
 * profile image (not size restricted, but scaled down to 128x128 px)
 * im- and export of messages with an optional password
-* one friendlist per server (stored server side)
+* one global friendlist/blocklist (synchronised with server)
 
 ### Safety and security
 * on invite to a group, the admin shares the secret group key with the new user
