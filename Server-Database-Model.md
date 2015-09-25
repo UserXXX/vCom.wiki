@@ -1,13 +1,29 @@
 ### Database schema
 ```sql
+CREATE TABLE UserLists(
+    listID      INTEGER NOT NULL,
+    lastUpdated TIMESTAMP NOT NULL,
+    PRIMARY KEY (listID));
+
 CREATE TABLE Users(
     userID              INTEGER NOT NULL,
     name                VARCHAR2(40) NOT NULL,
     statusMessage       VARCHAR2(160) NOT NULL,
     profileImageData    VARBINARY(131072),
     currentInboxSize    INTEGER NOT NULL,
+    friendlistID        INTEGER NOT NULL,
+    blocklistID         INTEGER NOT NULL,
+    FOREIGN KEY (friendlistID) REFERENCES UserLists,
+    FOREIGN KEY (blocklistID) REFERENCES UserLists,
     PRIMARY KEY(userID));
 
+CREATE TABLE UserListMembers(
+    listID      INTEGER NOT NULL,
+    memberID    INTEGER NOT NULL,
+    FOREIGN KEY (listID) REFERENCES UserLists,
+    FOREIGN KEY (memberID) REFERENCES Users,
+    PRIMARY KEY (listID, memberID));
+    
 CREATE TABLE Groups(
     groupID         INTEGER NOT NULL,
     name            VARCHAR(40) NOT NULL,
@@ -55,8 +71,14 @@ CREATE TABLE Passwords(
 ```
 
 ### Detailed explanation
+#### UserLists
+Stores the identifiers and last updated timestamps of friend- and blocklists.
+
 #### Users
 Stores the data of users. The profileImage may be NULL, in this case a default profile image is used.
+
+#### UserListMembers
+Contains the members for each list of users.
 
 #### Groups
 The chat groups on a server.
