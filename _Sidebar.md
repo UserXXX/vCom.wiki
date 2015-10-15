@@ -7,6 +7,8 @@
   * [[Server|Requirement analysis - Server]]
   * [[Security techniques|Requirement analysis - Security techniques]]
 * Modelling
+  * [[Communication Protocol|Communication Protocol]]
   * Server
     * [[In memory data model|Server Data Model]]
     * [[Database model|Server Database Model]]
+    * [[Commands|Server console commands]]
