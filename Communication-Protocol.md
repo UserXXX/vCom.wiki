@@ -1,0 +1,239 @@
+This page gives an overview of the packets vCom uses for communication. Each packet consists of an identifier (32 bit signed integer) followed by the packets data. Currently the security packages are missing, they are coming soon.
+
+### ConnectionRequest
+Usage: Initial package that requests to open a connection. Send after a secure connection has been established.
+
+Direction: C -> S
+
+Identifier: 256
+
+Package Data:
+- User Identifier
+- Length of server password (0 if none is present)
+- Server password
+
+### ConnectionAccept
+Usage: Notifies the client that the connection attempt has been accepted.
+
+Direction: S -> C
+
+Identifier: 257
+
+Package Data: None
+
+### ConnectionDeny
+Usage: Denies a connection request. The socket is closed after this package is sent.
+
+Direction: S -> C
+
+Identifier: 258
+
+Package Data:
+- Error code (8bit signed integer)
+
+### RequestUserListsSync
+Usage: Requests the synchronisation of the user lists (friendlist, blocklist).
+
+Direction: S -> C
+
+Identifier: 259
+
+Package Data:
+- friendlist timestamp
+- blocklist timestamp
+
+### UserListsSync
+Usage: Either: Response to a RequestUserListsSync package. Or: Initiative send when the friend-/blocklist changed.
+
+Direction: C -> S
+
+Identifier: 260
+
+Package Data:
+- synchronise friendlist flag (8bit signed integer, 0: synchronised; 1: want to download server's list; 2: sending data)
+- if flag is 2:
+ - number of friendlist entries (32 bit signed integer)
+ - friendlist entries
+- synchronise blocklist flag (8bit signed integer, 0: synchronised; 1: want to download server's list; 2: sending data)
+- if flag is 2:
+ - number of blocklist entries (32 bit signed integer)
+ - blocklist entries
+
+### FriendlistSync
+Usage: Transferes the friendlist from server to client.
+
+Direction: S -> C
+
+Identifier: 261
+
+Package Data:
+- number of friendlist entries (32 bit signed integer)
+- friendlist entries
+
+### BlocklistSync
+Usage: Transferes the blocklist from server to client.
+
+Direction: S -> C
+
+Identifier: 262
+
+Package Data:
+- number of blocklist entries (32 bit signed integer)
+- blocklist entries
+
+### BroadcastMessage
+Usage: Broadcasts a message to all online clients.
+
+Direction: S -> C
+
+Identifier: 263
+
+Package Data:
+- message length (32bit signed integer)
+- message data (single chars)
+
+### UnicastMessageSC
+Usage: Sends a message for one user from the server to the client.
+
+Direction: S -> C 
+
+Identifier: 264
+
+Package Data:
+- sender identifier
+- read (boolean)
+- send timestamp (timestamp)
+- is text message (boolean)
+- data length (32bit signed integer)
+- data (byte array)
+
+### MulticastMessageSC
+Usage: Sends a message for a group of users from the server to one of the adressed clients.
+
+Direction: S -> C
+
+Identifier: 265
+
+Package Data:
+- sender identifier
+- recipient (group) identifier (32 bit signed integer)
+- sender identifier
+- read (boolean)
+- send timestamp (timestamp)
+- is text message (boolean)
+- data length (32bit signed integer)
+- data (byte array)
+
+### UnicastMessageCS
+Usage: Sends a message for one user from the client to the server.
+
+Direction: C -> S 
+
+Identifier: 266
+
+Package Data:
+- recipient identifier
+- send timestamp (timestamp)
+- is text message (boolean)
+- data length (32bit signed integer)
+- data (byte array)
+
+### MulticastMessageCS
+Usage: Sends a message for a group of users from the client to the server for redistribution.
+
+Direction: C -> S
+
+Identifier: 267
+
+Package Data:
+- recipient (group) identifier (32 bit signed integer)
+- send timestamp (timestamp)
+- is text message (boolean)
+- data length (32bit signed integer)
+- data (byte array)
+
+### RequestFileTransfer
+Usage: Requests to transfer a file from one client to another. A user may not make a second request before the server answered his first request.
+
+Direction: C -> S
+
+Identifier: 268
+
+Package Data:
+- recipient identifier
+- file size in bytes (32bit signed integer)
+- file name (string)
+
+### FileTransferID
+Usage: Sets the ID for a requested file transfer.
+
+Direction: S -> C
+
+Identifier: 269
+
+Package Data:
+- file transfer identifier (32bit signed integer)
+
+### AbortFileTransfer
+Usage:
+
+S -> C: Aborts a file transfer if the file transfer violates the server settings or one of the users connection was dropped.
+
+C -> S: Notifies the server that the user doesn't want to receive the offered file.
+
+Direction: S -> C / C -> S
+
+Identifier: 270
+
+Package Data:
+- file transfer identifier (32bit signed integer)
+- reason (32bit signed integer)
+
+### AskForFileTransfer
+Usage: Questions a user if he/she wants to begin a file transfer for the given file.
+
+Direction: S -> C
+
+Identifier: 271
+
+Package Data:
+- sender identifier
+- file size in bytes (32bit signed integer)
+- file name (string)
+- file transfer identifier (32bit signed integer)
+
+### AcceptFileTransfer
+Usage:
+
+C -> S: Notifies the server that the client wants to receive the offered file.
+
+S -> C: Notifies the client that it may begin transferring the file now.
+
+Direction: C -> S / S -> C
+
+Identifier: 272
+
+Package Data:
+- file transfer identifier (32bit signed integer)
+
+### FilePart
+Usage: Transferes a piece of a file.
+
+Direction: C -> S / S -> C
+
+Identifier: 273
+
+Package Data:
+- file transfer identifier (32bit signed integer)
+- data length (32bit signed integer, <= 1024)
+- data (byte array)
+
+### FileTransferFinished
+Usage: Notifies the receiver, that the file has been successfully transferred.
+
+Direction: S -> C / C -> S
+
+Identifier: 274
+
+Package Data:
+- file transfer identifier (32bit signed integer)
