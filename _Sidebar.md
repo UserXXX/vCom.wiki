@@ -12,3 +12,5 @@
     * [[In memory data model|Server Data Model]]
     * [[Database model|Server Database Model]]
     * [[Commands|Server console commands]]
+  * Client
+    * [[In memory data model|Client Data Model]]
