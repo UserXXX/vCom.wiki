@@ -8,7 +8,7 @@ This page gives an overview of the requirements the client implementations shall
 * similar on all mobile devices
 
 ### Configuration
-* server specific list of blocked users (stored server side)
+* list of blocked users
 * setting for file downloads: always automatically / automatically if connected to WLan / never automatically
 * setting for calls: forbid calling me over mobile connections
 * minimum time messages are stored
