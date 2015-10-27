@@ -14,3 +14,4 @@
     * [[Commands|Server console commands]]
   * Client
     * [[In memory data model|Client Data Model]]
+    * [[Desktop UI Design|Desktop UI Design]]
