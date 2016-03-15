@@ -9,6 +9,7 @@ Identifier: 256
 
 Package Data:
 - User Identifier
+- Device Identifier (-1 if connected for the first time, signals the server to generate a new ID)
 - Length of server password (0 if none is present)
 - Server password
 
@@ -19,7 +20,8 @@ Direction: S -> C
 
 Identifier: 257
 
-Package Data: None
+Package Data:
+- Device Identifier
 
 ### ConnectionDeny
 Usage: Denies a connection request. The socket is closed after this package is sent.
