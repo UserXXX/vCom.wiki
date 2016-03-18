@@ -1,27 +1,77 @@
 This page gives an overview of the packets vCom uses for communication. Each packet consists of an identifier (32 bit signed integer) followed by the packets data. Currently the security packages are missing, they are coming soon.
 
 ### ConnectionRequest
-Usage: Initial package that requests to open a connection. Send after a secure connection has been established.
-
-Direction: C -> S
-
-Identifier: 256
-
-Package Data:
-- User Identifier
-- Device Identifier (-1 if connected for the first time, signals the server to generate a new ID)
-- Length of server password (0 if none is present)
-- Server password
+<table style="width:100">
+  <tr>
+    <td><b>Usage</b></td>
+    <td colspan="2">Initial package that requests to open a connection. Send after a secure connection has been established.</td>
+  </tr>
+  <tr>
+    <td><b>Direction</b></td>
+    <td colspan="2">C -> S</td>
+  </tr>
+  <tr>
+    <td><b>Identifier</b></td>
+    <td colspan="2">256</td>
+  </tr>
+  <tr>
+    <td colspan="3"><b>Packet data</b></td>
+  </tr>
+  <tr>
+    <td><b>Name</b></td>
+    <td><b>Type</b></td>
+    <td><b>Notes</b></td>
+  </tr>
+  <tr>
+    <td>User Identifier</td>
+    <td>String</td>
+    <td>-</td>
+  </tr>
+  <tr>
+    <td>Device Identifier</td>
+    <td>32 bit signed integer</td>
+    <td>-1 if connected for the first time, signals the server to generate a new device identifier.</td>
+  </tr>
+  <tr>
+    <td>Length of server password</td>
+    <td>32 bit signed integer</td>
+    <td>0 if none is present.</td>
+  </tr>
+  <tr>
+    <td>Server password</td>
+    <td>array of 8bit signed integers (Java style bytes)</td>
+    <td>-</td>
+  </tr>
+</table>
 
 ### ConnectionAccept
-Usage: Notifies the client that the connection attempt has been accepted.
-
-Direction: S -> C
-
-Identifier: 257
-
-Package Data:
-- Device Identifier
+<table style="width:100">
+  <tr>
+    <td><b>Usage</b></td>
+    <td colspan="2">Notifies the client that the connection attempt made using ConnectionRequest has been accepted.</td>
+  </tr>
+  <tr>
+    <td><b>Direction</b></td>
+    <td colspan="2">S -> C</td>
+  </tr>
+  <tr>
+    <td><b>Identifier</b></td>
+    <td colspan="2">257</td>
+  </tr>
+  <tr>
+    <td colspan="3"><b>Packet data</b></td>
+  </tr>
+  <tr>
+    <td><b>Name</b></td>
+    <td><b>Type</b></td>
+    <td><b>Notes</b></td>
+  </tr>
+  <tr>
+    <td>Device Identifier</td>
+    <td>32 bit signed integer</td>
+    <td>If the client connects for the first time using this device: The (per server) unique device identifier to use in future.<br>If not: The same value as send with ConnectionRequest.</td>
+  </tr>
+</table>
 
 ### ConnectionDeny
 Usage: Denies a connection request. The socket is closed after this package is sent.
