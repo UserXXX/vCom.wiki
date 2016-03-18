@@ -48,7 +48,7 @@ This page gives an overview of the packets vCom uses for communication. Each pac
 <table style="width:100">
   <tr>
     <td><b>Usage</b></td>
-    <td colspan="2">Notifies the client that the connection attempt made using ConnectionRequest has been accepted.</td>
+    <td colspan="2">Notifies the client that the connection attempt made using <a href="#connectionrequest">ConnectionRequest</a> has been accepted.</td>
   </tr>
   <tr>
     <td><b>Direction</b></td>
@@ -69,7 +69,7 @@ This page gives an overview of the packets vCom uses for communication. Each pac
   <tr>
     <td>Device Identifier</td>
     <td>32 bit signed integer</td>
-    <td>If the client connects for the first time using this device: The (per server) unique device identifier to use in future.<br>If not: The same value as send with ConnectionRequest.</td>
+    <td>If the client connects for the first time using this device: The (per server) unique device identifier to use in future.<br>If not: The same value as send with <a href="#connectionrequest">ConnectionRequest</a>.</td>
   </tr>
 </table>
 
