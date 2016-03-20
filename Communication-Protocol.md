@@ -23,9 +23,14 @@ This page gives an overview of the packets vCom uses for communication. Each pac
     <td><b>Notes</b></td>
   </tr>
   <tr>
-    <td>User Identifier</td>
-    <td>String</td>
+    <td>Length of the User Identifier</td>
+    <td>32 bit signed integer</td>
     <td>-</td>
+  </tr>
+  <tr>
+    <td>User Identifier</td>
+    <td>array of 8bit signed integers (Java style bytes)</td>
+    <td>The length is given by the previous field.</td>
   </tr>
   <tr>
     <td>Device Identifier</td>
@@ -48,7 +53,7 @@ This page gives an overview of the packets vCom uses for communication. Each pac
 <table style="width:100">
   <tr>
     <td><b>Usage</b></td>
-    <td colspan="2">Notifies the client that the connection attempt made using <a href="https://github.com/UserXXX/vCom/wiki/Communication-Protocol#connectionrequest">ConnectionRequest</a> has been accepted.</td>
+    <td colspan="2">Notifies the client that the connection attempt made using <a href="#connectionrequest">ConnectionRequest</a> has been accepted.</td>
   </tr>
   <tr>
     <td><b>Direction</b></td>
@@ -69,19 +74,46 @@ This page gives an overview of the packets vCom uses for communication. Each pac
   <tr>
     <td>Device Identifier</td>
     <td>32 bit signed integer</td>
-    <td>If the client connects for the first time using this device: The (per server) unique device identifier to use in future.<br>If not: The same value as send with <a href="https://github.com/UserXXX/vCom/wiki/Communication-Protocol#connectionrequest">ConnectionRequest</a>.</td>
+    <td>If the client connects for the first time using this device: The (per server) unique device identifier to use in future.<br>If not: The same value as send with <a href="#connectionrequest">ConnectionRequest</a>.</td>
   </tr>
 </table>
 
 ### ConnectionDeny
-Usage: Denies a connection request. The socket is closed after this package is sent.
+<table style="width:100">
+  <tr>
+    <td><b>Usage</b></td>
+    <td colspan="2">Denies a connection request made using <a href="#connectionrequest">ConnectionRequest</a>. The socket is closed after this package is sent.</td>
+  </tr>
+  <tr>
+    <td><b>Direction</b></td>
+    <td colspan="2">S -> C</td>
+  </tr>
+  <tr>
+    <td><b>Identifier</b></td>
+    <td colspan="2">258</td>
+  </tr>
+  <tr>
+    <td colspan="3"><b>Packet data</b></td>
+  </tr>
+  <tr>
+    <td><b>Name</b></td>
+    <td><b>Type</b></td>
+    <td><b>Notes</b></td>
+  </tr>
+  <tr>
+    <td>Error code</td>
+    <td>8 bit signed integer (Java style byte)</td>
+    <td>See below for a list of error codes.</td>
+  </tr>
+</table>
 
-Direction: S -> C
+#### Error codes
 
-Identifier: 258
-
-Package Data:
-- Error code (8bit signed integer)
+| Error code | Meaning |
+| ---------- | ------- |
+|          0 | The send User Identifier is blacklisted on this server. |
+|          1 | The used IP is blacklisted on this server. |
+|          2 | The User Identifier / IP is not whitelisted on this server. |
 
 ### RequestUserListsSync
 Usage: Requests the synchronisation of the user lists (friendlist, blocklist).
