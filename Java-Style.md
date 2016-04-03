@@ -9,6 +9,7 @@ likings of our team.
 
 ## Terminology notes
 On this page, unless otherwise clarified:
+
 1. The term *class* is used inclusively to mean an "ordinary" class, enum class, interface or
 annotation type.
 2. The term *comment* always refers to implementation comments. We do not use the phrase
