@@ -116,15 +116,41 @@ This page gives an overview of the packets vCom uses for communication. Each pac
 |          2 | The User Identifier / IP is not whitelisted on this server. |
 
 ### RequestUserListsSync
-Usage: Requests the synchronisation of the user lists (friendlist, blocklist).
-
-Direction: S -> C
-
-Identifier: 259
-
-Package Data:
-- friendlist timestamp
-- blocklist timestamp
+<table style="width:100">
+  <tr>
+    <td><b>Usage</b></td>
+    <td colspan="2">Requests the synchronisation of the user lists (friendlist, blocklist).<br>
+        <b>Note</b>: This packet requests the client to compare the timestamps of its own lists to
+        the ones send by the server and if there are differences to either download the servers
+        list(s) or upload its own list(s).</td>
+  </tr>
+  <tr>
+    <td><b>Direction</b></td>
+    <td colspan="2">S -> C</td>
+  </tr>
+  <tr>
+    <td><b>Identifier</b></td>
+    <td colspan="2">259</td>
+  </tr>
+  <tr>
+    <td colspan="3"><b>Packet data</b></td>
+  </tr>
+  <tr>
+    <td><b>Name</b></td>
+    <td><b>Type</b></td>
+    <td><b>Notes</b></td>
+  </tr>
+  <tr>
+    <td>Friendlist timestamp</td>
+    <td>64 bit signed integer (Java style long)</td>
+    <td>The value represents the milliseconds since January 1, 1970, 00:00:00 GMT.</td>
+  </tr>
+  <tr>
+    <td>Blocklist timestamp</td>
+    <td>64 bit signed integer (Java style long)</td>
+    <td>The value represents the milliseconds since January 1, 1970, 00:00:00 GMT.</td>
+  </tr>
+</table>
 
 ### UserListsSync
 Usage: Either: Response to a RequestUserListsSync package. Or: Initiative send when the friend-/blocklist changed.
