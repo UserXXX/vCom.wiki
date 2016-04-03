@@ -153,21 +153,67 @@ This page gives an overview of the packets vCom uses for communication. Each pac
 </table>
 
 ### UserListsSync
-Usage: Either: Response to a RequestUserListsSync package. Or: Initiative send when the friend-/blocklist changed.
+<table style="width:100">
+  <tr>
+    <td><b>Usage</b></td>
+    <td colspan="2">Either: Response to a RequestUserListsSync package. Or: Initiative send when
+        the friend-/blocklist changed.</td>
+  </tr>
+  <tr>
+    <td><b>Direction</b></td>
+    <td colspan="2">C -> S</td>
+  </tr>
+  <tr>
+    <td><b>Identifier</b></td>
+    <td colspan="2">260</td>
+  </tr>
+  <tr>
+    <td colspan="3"><b>Packet data</b></td>
+  </tr>
+  <tr>
+    <td><b>Name</b></td>
+    <td><b>Type</b></td>
+    <td><b>Notes</b></td>
+  </tr>
+  <tr>
+    <td>Synchronize friendlist flag</td>
+    <td>8 bit signed integer (Java style byte)</td>
+    <td>The possible values are listed in the table below.</td>
+  </tr>
+  <tr>
+    <td>Friendlist length</td>
+    <td>32 bit signed integer (Java style int)</td>
+    <td>Only present if the sync flag indicates that the clients version is newer.</td>
+  </tr>
+  <tr>
+    <td>Friendlist entries</td>
+    <td>Each consists of a 32 bit signed integer for the length, followed by a 8bit signed integer array that encodes an UTF-8 string representation of the identifier.</td>
+    <td>Only present if the sync flag indicates that the clients version is newer.</td>
+  </tr>
+  <tr>
+    <td>Synchronize blocklist flag</td>
+    <td>8 bit signed integer (Java style byte)</td>
+    <td>The possible values are listed in the table below.</td>
+  </tr>
+  <tr>
+    <td>Blocklist length</td>
+    <td>32 bit signed integer (Java style int)</td>
+    <td>Only present if the sync flag indicates that the clients version is newer.</td>
+  </tr>
+  <tr>
+    <td>Blocklist entries</td>
+    <td>Each consists of a 32 bit signed integer for the length, followed by a 8bit signed integer array that encodes an UTF-8 string representation of the identifier.</td>
+    <td>Only present if the sync flag indicates that the clients version is newer.</td>
+  </tr>
+</table>
 
-Direction: C -> S
+#### Synchronization flag values
 
-Identifier: 260
-
-Package Data:
-- synchronise friendlist flag (8bit signed integer, 0: synchronised; 1: want to download server's list; 2: sending data)
-- if flag is 2:
- - number of friendlist entries (32 bit signed integer)
- - friendlist entries
-- synchronise blocklist flag (8bit signed integer, 0: synchronised; 1: want to download server's list; 2: sending data)
-- if flag is 2:
- - number of blocklist entries (32 bit signed integer)
- - blocklist entries
+| Flag value | Meaning |
+| ---------- | ------- |
+|          0 | The lists are synchronized, no data is send. |
+|          1 | The servers list is newer and the client wants to receive it, no data is send. |
+|          2 | The clients list is newer and this flag is followed by the clients list data. |
 
 ### FriendlistSync
 Usage: Transferes the friendlist from server to client.
