@@ -1,6 +1,7 @@
 * [[Home|Home]]
 * Developer manual
   * [[Code Conventions and Guidelines|Code Conventions and Guidelines]]
+    * [[Java|Java Style]]
   * [[General architecture|General Architecture]]
 * Requirement analysis
   * [[Client|Requirement analysis - Client]]
