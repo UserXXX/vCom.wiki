@@ -106,17 +106,34 @@ Within a group there are no blank lines, and the imported names appear in ASCII 
 ### Exactly one top-level class declaration 
 Each top-level class resides in a source file of its own.
 
-### Class member ordering: TODO
-The ordering of the members of a class can have a great effect on learnability, but there is no
-single correct recipe for how to do it. Different classes may order their members differently.
+### Class member ordering
+Generally the following order is used within classes:
 
-What is important is that each class order its members in some logical order, which its maintainer
-could explain if asked. For example, new methods are not just habitually added to the end of the
-class, as that would yield "chronological by date added" ordering, which is not a logical ordering.
+1. Constant declarations
+2. Static attribute sdeclarations
+3. Class initializer
+4. Attributes
+5. Getter- / setter-methods
+6. Constructors
+7. Other methods
+8. Private classes
+
+### Objects not fitting in this order
+Objects that don't fit in the given order are placed in some logical order, which its maintainer
+could explain if asked.
+
+### Other methods
+Other methods mean: regular methods and implemented methods from interfaces / abstract / parent
+classes. The inner order is analogue to the one from the preceding section: The methods are
+placed in some logical order, which its maintainer could explain if asked. The only exception is
+that overloads are never splitted.
 
 #### Overloads: never split
 When a class has multiple constructors, or multiple methods with the same name, these appear
 sequentially, with no intervening members.
+
+### Private classes: avoid
+Using private classes is avoided. Private classes are only used if their function is trivial.
 
 # Formatting
 **Terminology Note**: *block-like construct* refers to the body of a class, method or constructor.
