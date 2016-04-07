@@ -216,15 +216,38 @@ This page gives an overview of the packets vCom uses for communication. Each pac
 |          2 | The clients list is newer and this flag is followed by the clients list data. |
 
 ### FriendlistSync
-Usage: Transferes the friendlist from server to client.
-
-Direction: S -> C
-
-Identifier: 261
-
-Package Data:
-- number of friendlist entries (32 bit signed integer)
-- friendlist entries
+<table style="width:100">
+  <tr>
+    <td><b>Usage</b></td>
+    <td colspan="2">Transferes the identifiers of the users friends from server to client.</td>
+  </tr>
+  <tr>
+    <td><b>Direction</b></td>
+    <td colspan="2">S -> C</td>
+  </tr>
+  <tr>
+    <td><b>Identifier</b></td>
+    <td colspan="2">261</td>
+  </tr>
+  <tr>
+    <td colspan="3"><b>Packet data</b></td>
+  </tr>
+  <tr>
+    <td><b>Name</b></td>
+    <td><b>Type</b></td>
+    <td><b>Notes</b></td>
+  </tr>
+  <tr>
+    <td>Number of friendlist entries</td>
+    <td>32 bit signed integer (Java style int)</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>UserIdentifier entries</td>
+    <td>Each consists of a 32 bit signed integer for the length, followed by a 8bit signed integer array that encodes an UTF-8 string representation of the identifier.</td>
+    <td></td>
+  </tr>
+</table>
 
 ### BlocklistSync
 Usage: Transferes the blocklist from server to client.
