@@ -284,15 +284,38 @@ This page gives an overview of the packets vCom uses for communication. Each pac
 </table>
 
 ### BroadcastMessage
-Usage: Broadcasts a message to all online clients.
-
-Direction: S -> C
-
-Identifier: 263
-
-Package Data:
-- message length (32bit signed integer)
-- message data (single chars)
+<table style="width:100">
+  <tr>
+    <td><b>Usage</b></td>
+    <td colspan="2">Broadcasts an <b>unencrypted</b> message to all online clients.</td>
+  </tr>
+  <tr>
+    <td><b>Direction</b></td>
+    <td colspan="2">S -> C</td>
+  </tr>
+  <tr>
+    <td><b>Identifier</b></td>
+    <td colspan="2">263</td>
+  </tr>
+  <tr>
+    <td colspan="3"><b>Packet data</b></td>
+  </tr>
+  <tr>
+    <td><b>Name</b></td>
+    <td><b>Type</b></td>
+    <td><b>Notes</b></td>
+  </tr>
+  <tr>
+    <td>Number of message bytes</td>
+    <td>32 bit signed integer (Java style int)</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Message data</td>
+    <td>8 bit signed integer array that encodes an UTF-8 string representation of the message.</td>
+    <td></td>
+  </tr>
+</table>
 
 ### UnicastMessageSC
 Usage: Sends a message for one user from the server to the client.
