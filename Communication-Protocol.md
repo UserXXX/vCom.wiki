@@ -29,7 +29,7 @@ This page gives an overview of the packets vCom uses for communication. Each pac
   </tr>
   <tr>
     <td>User Identifier</td>
-    <td>array of 8bit signed integers (Java style bytes)</td>
+    <td>array of 8 bit signed integers (Java style bytes)</td>
     <td>The length is given by the previous field.</td>
   </tr>
   <tr>
@@ -44,7 +44,7 @@ This page gives an overview of the packets vCom uses for communication. Each pac
   </tr>
   <tr>
     <td>Server password</td>
-    <td>array of 8bit signed integers (Java style bytes)</td>
+    <td>array of 8 bit signed integers (Java style bytes)</td>
     <td>-</td>
   </tr>
 </table>
@@ -187,7 +187,7 @@ This page gives an overview of the packets vCom uses for communication. Each pac
   </tr>
   <tr>
     <td>Friendlist entries</td>
-    <td>Each consists of a 32 bit signed integer for the length, followed by a 8bit signed integer array that encodes an UTF-8 string representation of the identifier.</td>
+    <td>Each consists of a 32 bit signed integer for the length, followed by a 8 bit signed integer array that encodes an UTF-8 string representation of the identifier.</td>
     <td>Only present if the sync flag indicates that the clients version is newer.</td>
   </tr>
   <tr>
@@ -202,7 +202,7 @@ This page gives an overview of the packets vCom uses for communication. Each pac
   </tr>
   <tr>
     <td>Blocklist entries</td>
-    <td>Each consists of a 32 bit signed integer for the length, followed by a 8bit signed integer array that encodes an UTF-8 string representation of the identifier.</td>
+    <td>Each consists of a 32 bit signed integer for the length, followed by a 8 bit signed integer array that encodes an UTF-8 string representation of the identifier.</td>
     <td>Only present if the sync flag indicates that the clients version is newer.</td>
   </tr>
 </table>
@@ -244,21 +244,44 @@ This page gives an overview of the packets vCom uses for communication. Each pac
   </tr>
   <tr>
     <td>UserIdentifier entries</td>
-    <td>Each consists of a 32 bit signed integer for the length, followed by a 8bit signed integer array that encodes an UTF-8 string representation of the identifier.</td>
+    <td>Each consists of a 32 bit signed integer for the length, followed by a 8 bit signed integer array that encodes an UTF-8 string representation of the identifier.</td>
     <td></td>
   </tr>
 </table>
 
 ### BlocklistSync
-Usage: Transferes the blocklist from server to client.
-
-Direction: S -> C
-
-Identifier: 262
-
-Package Data:
-- number of blocklist entries (32 bit signed integer)
-- blocklist entries
+<table style="width:100">
+  <tr>
+    <td><b>Usage</b></td>
+    <td colspan="2">Transferes the identifiers of the users blocked users from server to client.</td>
+  </tr>
+  <tr>
+    <td><b>Direction</b></td>
+    <td colspan="2">S -> C</td>
+  </tr>
+  <tr>
+    <td><b>Identifier</b></td>
+    <td colspan="2">261</td>
+  </tr>
+  <tr>
+    <td colspan="3"><b>Packet data</b></td>
+  </tr>
+  <tr>
+    <td><b>Name</b></td>
+    <td><b>Type</b></td>
+    <td><b>Notes</b></td>
+  </tr>
+  <tr>
+    <td>Number of blocklist entries</td>
+    <td>32 bit signed integer (Java style int)</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>UserIdentifier entries</td>
+    <td>Each consists of a 32 bit signed integer for the length, followed by a 8 bit signed integer array that encodes an UTF-8 string representation of the identifier.</td>
+    <td></td>
+  </tr>
+</table>
 
 ### BroadcastMessage
 Usage: Broadcasts a message to all online clients.
