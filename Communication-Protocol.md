@@ -240,12 +240,12 @@ This page gives an overview of the packets vCom uses for communication. Each pac
   <tr>
     <td>Number of friendlist entries</td>
     <td>32 bit signed integer (Java style int)</td>
-    <td></td>
+    <td>-</td>
   </tr>
   <tr>
     <td>UserIdentifier entries</td>
     <td>Each consists of a 32 bit signed integer for the length, followed by a 8 bit signed integer array that encodes an UTF-8 string representation of the identifier.</td>
-    <td></td>
+    <td>-</td>
   </tr>
 </table>
 
@@ -274,12 +274,12 @@ This page gives an overview of the packets vCom uses for communication. Each pac
   <tr>
     <td>Number of blocklist entries</td>
     <td>32 bit signed integer (Java style int)</td>
-    <td></td>
+    <td>-</td>
   </tr>
   <tr>
     <td>UserIdentifier entries</td>
     <td>Each consists of a 32 bit signed integer for the length, followed by a 8 bit signed integer array that encodes an UTF-8 string representation of the identifier.</td>
-    <td></td>
+    <td>-</td>
   </tr>
 </table>
 
@@ -308,29 +308,73 @@ This page gives an overview of the packets vCom uses for communication. Each pac
   <tr>
     <td>Number of message bytes</td>
     <td>32 bit signed integer (Java style int)</td>
-    <td></td>
+    <td>-</td>
   </tr>
   <tr>
     <td>Message data</td>
-    <td>8 bit signed integer array that encodes an UTF-8 string representation of the message.</td>
-    <td></td>
+    <td>8 bit signed integer array</td>
+    <td>Encodes an UTF-8 string representation of the message.</td>
   </tr>
 </table>
 
 ### UnicastMessageSC
-Usage: Sends a message for one user from the server to the client.
-
-Direction: S -> C 
-
-Identifier: 264
-
-Package Data:
-- sender identifier
-- read (boolean)
-- send timestamp (timestamp)
-- is text message (boolean)
-- data length (32bit signed integer)
-- data (byte array)
+<table style="width:100">
+  <tr>
+    <td><b>Usage</b></td>
+    <td colspan="2">Sends a message for one user from the server to the client.</td>
+  </tr>
+  <tr>
+    <td><b>Direction</b></td>
+    <td colspan="2">S -> C</td>
+  </tr>
+  <tr>
+    <td><b>Identifier</b></td>
+    <td colspan="2">264</td>
+  </tr>
+  <tr>
+    <td colspan="3"><b>Packet data</b></td>
+  </tr>
+  <tr>
+    <td><b>Name</b></td>
+    <td><b>Type</b></td>
+    <td><b>Notes</b></td>
+  </tr>
+  <tr>
+    <td>Length of the senders user identifier</td>
+    <td>32 bit signed integer (Java style int)</td>
+    <td>-</td>
+  </tr>
+  <tr>
+    <td>Senders user identifier data</td>
+    <td>8 bit signed integer array</td>
+    <td>Encodes an UTF-8 string representation of the user identifier.</td>
+  </tr>
+  <tr>
+    <td>Read</td>
+    <td>8 bit signed integer</td>
+    <td>0 means false, everything else means true (boolean value).</td>
+  </tr>
+  <tr>
+    <td>Mailing date</td>
+    <td>64 bit signed integer (Java style long)</td>
+    <td>The value represents the milliseconds since January 1, 1970, 00:00:00 GMT.</td>
+  </tr>
+  <tr>
+    <td>Is text message</td>
+    <td>8 bit signed integer</td>
+    <td>0 means false, everything else means true (boolean value). Specifies whether the transferred data is text or image data.</td>
+  </tr>
+  <tr>
+    <td>Length of the data</td>
+    <td>32 bit signed integer (Java style int)</td>
+    <td>-</td>
+  </tr>
+  <tr>
+    <td>Data</td>
+    <td>Array of 8 bit signed integers (Java style bytes)</td>
+    <td>-</td>
+  </tr>
+</table>
 
 ### MulticastMessageSC
 Usage: Sends a message for a group of users from the server to one of the adressed clients.
