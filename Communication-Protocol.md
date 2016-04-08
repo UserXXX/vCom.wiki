@@ -261,7 +261,7 @@ This page gives an overview of the packets vCom uses for communication. Each pac
   </tr>
   <tr>
     <td><b>Identifier</b></td>
-    <td colspan="2">261</td>
+    <td colspan="2">262</td>
   </tr>
   <tr>
     <td colspan="3"><b>Packet data</b></td>
